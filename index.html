@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SDIHS - Santo Domingo Integrated High School</title>
+  <style>
+    /* Reset & base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9faff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: #004a99;
+      color: #fff;
+      padding: 2rem 1rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+    }
+    header h1 {
+      margin: 0 0 0.3rem;
+      font-weight: 700;
+      font-size: 2rem;
+      letter-spacing: 1.5px;
+    }
+    header p {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 400;
+      opacity: 0.85;
+    }
+
+    /* Top navigation */
+    nav {
+      background: #0666d0;
+      position: sticky;
+      top: 84px; /* header height + margin */
+      z-index: 999;
+      box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+    }
+    nav ul {
+      margin: 0;
+      padding: 0 1rem;
+      display: flex;
+      list-style: none;
+      overflow-x: auto;
+    }
+    nav li {
+      padding: 1rem 1.5rem;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      user-select: none;
+      white-space: nowrap;
+      transition: background 0.3s ease;
+    }
+    nav li:hover,
+    nav li.active {
+      background: #004a99;
+      text-decoration: underline;
+      border-radius: 4px;
+    }
+
+    /* Layout */
+    .container {
+      display: flex;
+      min-height: calc(100vh - 150px); /* header + nav + footer */
+      padding: 1rem;
+      gap: 1rem;
+    }
+
+    /* Sidebar */
+    aside {
+      flex: 0 0 220px;
+      background: #ffffff;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgb(0 0 0 / 0.1);
+      position: sticky;
+      top: 134px; /* header + nav */
+      height: fit-content;
+    }
+    aside p {
+      margin: 1rem 0;
+      cursor: pointer;
+      color: #0666d0;
+      font-weight: 600;
+      user-select: none;
+      transition: color 0.3s ease;
+    }
+    aside p:hover,
+    aside p.active {
+      color: #004a99;
+      text-decoration: underline;
+    }
+
+    /* Main content */
+    main {
+      flex: 1;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgb(0 0 0 / 0.05);
+      overflow-y: auto;
+      max-height: calc(100vh - 150px);
+    }
+
+    /* Headings and paragraphs */
+    h2 {
+      border-bottom: 3px solid #0666d0;
+      padding-bottom: 0.3rem;
+      margin-bottom: 1rem;
+      color: #004a99;
+      font-weight: 700;
+    }
+    h3 {
+      color: #0b4a7e;
+      margin-top: 2rem;
+    }
+    p {
+      margin: 0.5rem 0 1rem;
+      font-size: 1rem;
+    }
+    ol {
+      padding-left: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    ol li {
+      margin-bottom: 1rem;
+    }
+
+    hr {
+      margin: 2rem 0;
+      border: none;
+      border-top: 2px solid #e1eaff;
+    }
+
+    /* Footer */
+    footer {
+      background: #004a99;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-weight: 600;
+      user-select: none;
+      position: sticky;
+      bottom: 0;
+      margin-top: 2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      aside {
+        position: relative;
+        top: 0;
+        width: 100%;
+        margin-bottom: 1rem;
+      }
+      nav ul {
+        justify-content: center;
+      }
+      main {
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>SDIHS</h1>
+    <p>Santo Domingo Integrated High School</p>
+    <p>Barangay Santo Domingo, Santa Rosa City, Laguna</p>
+  </header>
+
+  <!-- TOP NAV -->
+  <nav>
+    <ul id="topNav">
+      <li class="active" onclick="setActiveTopNav(this); showPage('Home')">Home</li>
+      <li onclick="setActiveTopNav(this); showPage('Activities')">Activities</li>
+      <li onclick="setActiveTopNav(this); showPage('Assessment')">Assessment</li>
+      <li onclick="setActiveTopNav(this); showPage('References')">References</li>
+      <li onclick="setActiveTopNav(this); showPage('About')">About</li>
+    </ul>
+  </nav>
+
+  <!-- BODY -->
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <aside>
+      <p class="active" onclick="setActiveSidebar(this); showPage('Content')">Content</p>
+      <p onclick="setActiveSidebar(this); showPage('Performance standard')">Performance Standard</p>
+      <p onclick="setActiveSidebar(this); showPage('Content standard')">Content Standard</p>
+      <p onclick="setActiveSidebar(this); showPage('objectives')">Objectives</p>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="page-content" tabindex="0">
+      <!-- Content loads here -->
+    </main>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>© Fourth Year Students Batch 2025–2026</footer>
+
+  <script>
+    // Set 
